@@ -1,8 +1,8 @@
 name: packages
 
 on:
-  schedule:
-    - cron: "0 5 */3 * *"
+  # schedule:
+  #   - cron: "0 5 */3 * *"
   workflow_dispatch:
     inputs:
       tag:
@@ -34,4 +34,5 @@ jobs:
           INPUT_TAG: ${{ inputs.tag }}
           INPUT_MAX_RELEASES: ${{ inputs.max-releases }}
         run: |
+          chmod +x ./scripts/*
           ./scripts/sync.sh
