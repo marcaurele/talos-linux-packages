@@ -1,0 +1,37 @@
+name: packages
+
+on:
+  schedule:
+    - cron: "0 5 */3 * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Build a single upstream Talos release tag (e.g. v1.14.0), skipping detection"
+        required: false
+        default: ""
+      max-releases:
+        description: "Stop after building this many releases (0 = no limit)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: packages
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Sync packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_MAX_RELEASES: ${{ inputs.max-releases }}
+        run: |
+          ./scripts/sync.sh
