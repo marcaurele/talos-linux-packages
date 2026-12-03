@@ -16,7 +16,7 @@ SOFT_TIME_LIMIT="${SOFT_TIME_LIMIT:-14400}"       # seconds; stop starting new r
 MAX_RELEASES="${INPUT_MAX_RELEASES:-0}"            # stop after this many releases (0 = unlimited)
 SINGLE_TAG="${INPUT_TAG:-}"                       # build exactly this tag and exit
 PACKAGE_SCRIPT="${PACKAGE_SCRIPT:-${ROOT}/scripts/package-release.sh}"
-NFPM_VERSION="2.48.0"                             # pinned; renovate-style manual bump
+NFPM_VERSION="2.49.0"                             # pinned; renovate-style manual bump
 
 # shellcheck disable=SC2206  # intentionally word-split
 ARCHES=(${ARCHES:-amd64 arm64})
