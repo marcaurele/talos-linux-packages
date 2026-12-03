@@ -91,11 +91,11 @@ upstream_stable_tags() {
 install_nfpm() {
     local dir name
     dir="$(mktemp -d)"
-    name="nfpm_${NFPM_VERSION}_linux_amd64.tar.gz"
+    name="nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
 
-    curl -sfL -o "${dir}/${name}" \
+    curl -sfSL -o "${dir}/${name}" \
         "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/${name}"
-    curl -sfL -o "${dir}/checksums.txt" \
+    curl -sfSL -o "${dir}/checksums.txt" \
         "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/checksums.txt"
 
     (

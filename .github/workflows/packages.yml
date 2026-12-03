@@ -33,6 +33,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           INPUT_TAG: ${{ inputs.tag }}
           INPUT_MAX_RELEASES: ${{ inputs.max-releases }}
-        run: |
-          chmod +x ./scripts/*
-          ./scripts/sync.sh
+        run: ./scripts/sync.sh

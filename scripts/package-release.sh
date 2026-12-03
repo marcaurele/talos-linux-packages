@@ -29,10 +29,10 @@ log() {
 
 # 1. Download the upstream release binaries and their checksums.
 log "downloading upstream artifacts from ${UPSTREAM_BASE}"
-curl -sfL -o "${WORK}/sha256sum.txt" "${UPSTREAM_BASE}/sha256sum.txt"
+curl -sfSL -o "${WORK}/sha256sum.txt" "${UPSTREAM_BASE}/sha256sum.txt"
 
 for arch in "${ARCHES[@]}"; do
-    curl -sfL -o "${WORK}/talosctl-linux-${arch}" "${UPSTREAM_BASE}/talosctl-linux-${arch}"
+    curl -sfSL -o "${WORK}/talosctl-linux-${arch}" "${UPSTREAM_BASE}/talosctl-linux-${arch}"
 done
 
 # 2. Verify the binaries against the upstream checksums before packaging.
