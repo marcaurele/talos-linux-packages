@@ -1,8 +1,9 @@
+---
 name: packages
 
 on:
-  # schedule:
-  #   - cron: "0 5 */3 * *"
+  schedule:
+    - cron: "0 5 */3 * *"
   workflow_dispatch:
     inputs:
       tag:
@@ -27,7 +28,7 @@ jobs:
     timeout-minutes: 350
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Sync packages
         env:
           GH_TOKEN: ${{ github.token }}
